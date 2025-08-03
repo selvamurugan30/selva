@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PGP Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 15px; }
+    h1, h2 { text-align: center; }
+    #searchDept {
+      width: 100%; padding: 10px; margin: 10px 0;
+      font-size: 16px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    .department-list a {
+      display: block; padding: 12px; margin: 8px 0;
+      background: #3498db; color: white; text-decoration: none;
+      border-radius: 6px; text-align: center;
+    }
+    /* ✅ Credit bottom right */
+    .credit {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: #2ecc71;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>PGP COLLEGE OF ARTS AND SCIENCE NAMAKKAL</h1>
+  <h2>MELVIL DEWEY Main Library</h2>
+
+  <input type="text" id="searchDept" placeholder="Search Department...">
+  <div class="department-list" id="deptList"></div>
+
+  <!-- ✅ Bottom-right credit -->
+  <div class="credit">✔ Created by<br>B.Sc CS Batch 2023–2026<br>𝕾𝖊𝖑𝖛𝖆 𝕾𝖘𝖒</div>
+
+  <script>
+    fetch('LIBRARY BOOKS 2.json')
+      .then(res => res.json())
+      .then(data => {
+        let departments = Object.keys(data);
+
+        // ✅ Make COMPUTER SCIENCE first if it exists
+        const csIndex = departments.findIndex(d => d.toLowerCase().includes("computer"));
+        if (csIndex > -1) {
+          const csDept = departments.splice(csIndex, 1)[0];
+          departments.unshift(csDept);
+        }
+
+        localStorage.setItem('libraryData', JSON.stringify(data));
+
+        const deptListDiv = document.getElementById('deptList');
+
+        function renderDepartments(filter="") {
+          deptListDiv.innerHTML = "";
+          departments
+            .filter(d => d.toLowerCase().includes(filter.toLowerCase()))
+            .forEach(dept => {
+              const link = document.createElement('a');
+              link.textContent = dept;
+              link.href = `books.html?dept=${encodeURIComponent(dept)}`;
+              deptListDiv.appendChild(link);
+            });
+        }
+
+        document.getElementById('searchDept').addEventListener('input', e => {
+          renderDepartments(e.target.value);
+        });
+
+        renderDepartments();
+      });
+  </script>
+</body>
+</html>
